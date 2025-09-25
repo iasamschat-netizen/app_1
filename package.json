@@ -10,6 +10,7 @@
     "format": "biome format --write"
   },
   "dependencies": {
+    "animate.css": "^4.1.1",
     "axios": "^1.12.2",
     "next": "15.5.2",
     "primeicons": "^7.0.0",
