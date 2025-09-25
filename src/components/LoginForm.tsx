@@ -5,7 +5,7 @@ import { InputText } from 'primereact/inputtext';
 import { Password } from 'primereact/password';
 import { Button } from 'primereact/button';
 import { Message } from 'primereact/message';
-import Image from 'next/image';
+import { Card } from 'primereact/card';
 import { login } from '@/services/pocket/authService';
 
 export default function LoginForm() {
@@ -48,21 +48,19 @@ export default function LoginForm() {
     };
 
     return (
-        <div className="login-container">
-            <div className="login-card">
-                <div className="login-header">
-                    <Image
-                        src="/brand/pj_logo.png"
-                        alt="Pocket Jurídico"
-                        width={80}
-                        height={80}
-                        className="login-logo"
-                        priority
+        <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Card style={{ minWidth: 350, maxWidth: 400, width: '100%' }}>
+                <div style={{ textAlign: 'center', marginBottom: 24 }}>
+                    <img
+                        src="/pocket.svg"
+                        alt="Pocket Jurídico Logo"
+                        width={64}
+                        height={50}
+                        style={{ marginBottom: 8 }}
                     />
-                    <h1 className="login-title">Pocket Jurídico</h1>
-                    <p className="login-subtitle">Sistema Administrativo</p>
+                    <h1 style={{ margin: 0, fontSize: 28 }}>Pocket Jurídico</h1>
+                    <p style={{ margin: 0, color: '#888' }}>Sistema Administrativo</p>
                 </div>
-
                 <form onSubmit={handleSubmit} className="login-form">
                     {error && (
                         <Message
@@ -71,9 +69,8 @@ export default function LoginForm() {
                             style={{ marginBottom: '20px' }}
                         />
                     )}
-
-                    <div className="form-field">
-                        <label htmlFor="email" className="form-label">
+                    <div className="form-field" style={{ marginBottom: 16 }}>
+                        <label htmlFor="email" className="form-label" style={{ display: 'block', marginBottom: 4 }}>
                             Email
                         </label>
                         <InputText
@@ -84,35 +81,38 @@ export default function LoginForm() {
                             placeholder="seu@email.com"
                             disabled={isLoading}
                             required
+                            style={{ width: '100%' }}
                         />
                     </div>
-
-                    <div className="form-field">
-                        <label htmlFor="password" className="form-label">
+                    <div className="form-field" style={{ marginBottom: 20 }}>
+                        <label htmlFor="password" className="form-label" style={{ display: 'block', marginBottom: 4 }}>
                             Senha
                         </label>
-                        <Password
-                            id="password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            placeholder="Digite sua senha"
-                            disabled={isLoading}
-                            required
-                            toggleMask
-                            feedback={false}
-                        />
+                        <div style={{ width: '100%' }}>
+                            <Password
+                                id="password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                placeholder="Digite sua senha"
+                                disabled={isLoading}
+                                required
+                                toggleMask
+                                feedback={false}
+                                inputStyle={{ width: '100%' }}
+                                style={{ width: '100%' }}
+                            />
+                        </div>
                     </div>
-
                     <Button
                         type="submit"
                         label={isLoading ? "Entrando..." : "Entrar"}
                         className="login-button"
                         disabled={isLoading}
                         loading={isLoading}
+                        style={{ width: '100%' }}
                     />
                 </form>
-
-                <div className="legal-footer">
+                <div className="legal-footer" style={{ marginTop: 24, fontSize: 12, color: '#888', textAlign: 'center' }}>
                     <p>
                         Ao fazer login, você concorda com nossos{' '}
                         <a href="#" target="_blank" rel="noopener noreferrer">
@@ -125,7 +125,7 @@ export default function LoginForm() {
                         .
                     </p>
                 </div>
-            </div>
+            </Card>
         </div>
     );
 }
